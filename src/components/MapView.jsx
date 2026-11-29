@@ -1224,10 +1224,10 @@ export default function MapView({
     // Em zoom mais afastado (visão geral da cidade/rota), exibir apenas quadras prioritárias
     // (com entregas ativas, buscada ou em edição). As 1.170 quadras detalhadas aparecem
     // ao dar zoom na rua/bairro (zoom >= 14.5), ou quando o modo Ajustar estiver ativo.
-    const isZoomedOut = zoom < (isMobile ? 14.8 : 14.2) && !st.adjustMode;
+    const isZoomedOut = zoom < (isMobile ? 14.5 : 14.2) && !st.adjustMode;
 
-    // Margem reduzida (5% no mobile / 8% no desktop) para não instanciar centenas de nós fora da tela
-    const padFactor = isMobile ? 0.05 : 0.08;
+    // Margem reduzida (7% no mobile / 8% no desktop) para não instanciar centenas de nós fora da tela
+    const padFactor = isMobile ? 0.07 : 0.08;
     const padLng = (bounds.getEast() - bounds.getWest()) * padFactor;
     const padLat = (bounds.getNorth() - bounds.getSouth()) * padFactor;
     const minLng = bounds.getWest() - padLng;
@@ -1276,7 +1276,7 @@ export default function MapView({
     }
 
     // Limite máximo de marcadores no DOM para garantir 60 FPS contínuos no celular
-    const maxMarkers = isMobile ? (st.adjustMode ? 140 : 80) : (st.adjustMode ? 300 : 180);
+    const maxMarkers = isMobile ? (st.adjustMode ? 180 : 150) : (st.adjustMode ? 300 : 180);
     let itemsToRender = candidateItems;
 
     if (candidateItems.length > maxMarkers) {
